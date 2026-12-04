@@ -62,7 +62,7 @@ Please install them **in the following order**:
 cd MLDC-master/Packages
 python setup_lisaxml2.py install
 
-cd ../common
+cd common
 python setup.py install
 
 cd ../../Waveforms/MBH_IMR/IMRPhenomD
