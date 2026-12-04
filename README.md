@@ -46,7 +46,7 @@ GWToolbox supports **ground-based detectors**, **space-borne detectors**, and **
 For ground-based simulations, install **FINESSE** using conda:
 
 ```bash
-conda install -c conda-forge finesse
+conda install -c conda-forge 'python=3.9' 'finesse=3.0a29'
 ```
 
 Documentation:
