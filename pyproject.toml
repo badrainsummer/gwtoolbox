@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gwtoolbox"
+version = "0.1.0"
+description = "Python toolbox for multi-messenger gravitational-wave astrophysics: ground-based detectors, space-borne detectors (LISA), and pulsar timing arrays (PTAs)."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    { name = "GWToolbox developers" },
+]
+keywords = [
+    "gravitational waves",
+    "astrophysics",
+    "astronomy",
+    "LISA",
+    "pulsar timing array",
+    "Einstein Telescope",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "astropy",
+    "matplotlib",
+    "pandas",
+    "requests",
+    "tqdm",
+    # gwtoolbox 使用 pkg_resources（由 setuptools 提供）；setuptools>=81 已移除该模块
+    "setuptools<81",
+    "pytest",
+    "cython",
+    # finesse（FINESSE 仿真）通过 conda 安装，但其运行依赖 IPython
+    "ipython",
+]
+
+[project.optional-dependencies]
+pta = ["hasasia"]
+ai = [
+    "gradio>=4.44.0,<5; python_version < '3.10'",
+    "gradio==5.38.2; python_version >= '3.10'",
+    "openai",
+]
+fisher = ["pycbc"]
+full = [
+    "hasasia",
+    "gradio>=4.44.0,<5; python_version < '3.10'",
+    "gradio==5.38.2; python_version >= '3.10'",
+    "openai",
+    "pycbc",
+]
+
+[project.urls]
+Homepage = "https://gw-universe.org/"
+
+[tool.setuptools]
+packages = ["gwtoolbox"]
+package-dir = { gwtoolbox = "." }
+include-package-data = true
+
+[tool.pytest.ini_options]
+filterwarnings = [
+    # pkg_resources 是 setuptools<81 保留的兼容 API，代码仍在使用，warning 属预期
+    "ignore::UserWarning:pkg_resources",
+    "ignore:pkg_resources is deprecated:UserWarning",
+    # plots.py / plotshtml.py 中 matplotlib LaTeX 字符串的无效转义序列，不改源码时忽略
+    "ignore:invalid escape sequence:DeprecationWarning",
+    "ignore:invalid escape sequence:SyntaxWarning",
+]
+gwtoolbox = [
+    "*.dat",
+    "data_detectors/*.txt",
+    "data_detectors/*.png",
+    "data_populations/*.txt",
+    "accessory/*.dat",
+    "accessory/*.txt",
+]

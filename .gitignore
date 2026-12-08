@@ -41,3 +41,8 @@ output_*/
 /NS_MRR/
 /random_number/
 /specs/
+
+# 打包产物
+build/
+dist/
+*.egg-info/

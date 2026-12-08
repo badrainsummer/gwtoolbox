@@ -1,0 +1,20 @@
+# 源代码分发包（sdist）内容控制
+include README.md
+include *.dat
+recursive-include data_detectors *.txt *.png
+recursive-include data_populations *.txt
+recursive-include accessory *.dat *.txt
+
+# 大型数据目录不进入分发包（通过 download.py 从 Zenodo 获取）
+prune catalogues_mHz
+prune specs
+prune random_number
+prune EMRI_waveform
+prune MLDC-master
+prune EMRI_Kludge_Suite-master
+prune Nelson
+prune NS_MRR
+prune AI_assistant
+prune backup
+
+global-exclude __pycache__ *.py[cod] .DS_Store
